@@ -1,0 +1,217 @@
+/* NusaStat — one stylesheet for the whole site. Deep teal + warm amber on
+   paper white: the palette of a statistics office, not a dashboard clone.
+   Layout is a single centred column; phones get a stacked nav and full-width
+   tables that scroll sideways instead of breaking. */
+
+:root {
+  --teal: #0e7a6d;
+  --teal-dark: #0a5c52;
+  --ink: #1d2b36;
+  --muted: #5d6d7a;
+  --line: #dfe6ea;
+  --paper: #fbfaf7;
+  --card: #ffffff;
+  --amber: #e09a1f;
+  --coral: #c65a3a;
+  --blue: #2f6fb2;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--teal-dark); }
+a:hover { color: var(--teal); }
+h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.25rem; margin: 0 0 0.75rem; letter-spacing: -0.01em; }
+p { margin: 0 0 0.9rem; }
+
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+.site-header {
+  background: var(--ink);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 56px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.brand {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.brand span { color: var(--amber); }
+.brand-mark { color: var(--amber); margin-right: 2px; }
+#nav { display: flex; flex-wrap: wrap; gap: 2px; }
+#nav a {
+  color: #cfe0dc;
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 6px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+#nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
+#nav a[aria-current="page"] { background: var(--teal); color: #fff; }
+
+/* Pages */
+main { padding: 28px 20px 40px; }
+.hero { padding: 12px 0 8px; }
+.eyebrow {
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+.lede { font-size: 1.1rem; color: #33424e; max-width: 46rem; }
+.page-head { padding: 8px 0 4px; }
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin: 18px 0;
+  box-shadow: 0 1px 3px rgba(29, 43, 54, 0.06);
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.panel-head h2 { margin-bottom: 0.5rem; }
+.caption { font-size: 0.85rem; color: var(--muted); margin: 10px 0 0; }
+.footnote { font-size: 0.85rem; color: var(--muted); }
+canvas { display: block; width: 100%; }
+
+/* KPI cards */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 18px 0;
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--teal);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.kpi:nth-child(4n+2) { border-top-color: var(--amber); }
+.kpi:nth-child(4n+3) { border-top-color: var(--blue); }
+.kpi:nth-child(4n+4) { border-top-color: var(--coral); }
+.kpi-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.kpi-value { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; margin: 4px 0 0; }
+.kpi-unit { font-size: 0.85rem; color: var(--muted); }
+.kpi-source { font-size: 0.75rem; color: var(--muted); margin-top: 6px; }
+
+/* Theme cards */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.theme {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper);
+}
+.theme:hover { border-color: var(--teal); }
+.theme strong { display: block; font-size: 1.05rem; margin-bottom: 2px; }
+.theme span { font-size: 0.88rem; color: var(--muted); }
+
+/* Controls */
+.control {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.control select, .control input {
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-width: 110px;
+}
+.control input[type="search"] { min-width: 200px; }
+.hero-controls { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-top: 12px; }
+.hint { font-size: 0.85rem; color: var(--muted); padding-bottom: 8px; }
+.toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.toggle button {
+  font: inherit;
+  font-size: 0.85rem;
+  border: 0;
+  background: #fff;
+  color: var(--muted);
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.toggle button.active { background: var(--teal); color: #fff; font-weight: 700; }
+.table-controls { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 0 -4px; padding: 0 4px; }
+table.facts { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+table.facts th, table.facts td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.facts thead th { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+table.facts tbody th { font-weight: 600; }
+table.facts td.src, table.facts td:last-child.src { color: var(--muted); font-size: 0.85rem; }
+table.facts tbody tr:hover { background: #f4f7f6; }
+.defs { margin: 0 0 0.9rem; padding-left: 1.2rem; }
+.defs li { margin-bottom: 0.5rem; }
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+  padding: 22px 0 30px;
+}
+.site-footer p { margin-bottom: 0.4rem; }
+
+/* Phones */
+@media (max-width: 720px) {
+  body { font-size: 15px; }
+  h1 { font-size: 1.6rem; }
+  main { padding-top: 20px; }
+  .header-inner { gap: 8px; }
+  #nav { gap: 0; }
+  #nav a { padding: 5px 8px; font-size: 0.85rem; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .kpi-value { font-size: 1.35rem; }
+  .theme-grid { grid-template-columns: 1fr; }
+  .panel { padding: 16px; }
+  .control input[type="search"] { min-width: 0; width: 100%; }
+  .table-controls .control { flex: 1 1 40%; }
+}
